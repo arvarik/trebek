@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an improvement to Trebek's pipeline, analytics, or CLI
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the suggestion. Search existing [issues](https://github.com/arvarik/trebek/issues?q=is%3Aissue) first to see if a similar request exists.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What workflow or dataset analysis question is currently hard or unsupported?
+      placeholder: I want to export all Daily Double wagers across episodes as a single CSV.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the CLI flag, schema addition, or pipeline behavior you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or SQL queries you currently use instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - GPU transcription & diarization (WhisperX / PyAnnote)
+        - LLM extraction & verification (Gemini)
+        - Multimodal augmentation
+        - State machine & game analytics
+        - Database schema & FTS5 search
+        - CLI, dashboard & exports
+        - Docker & packaging
+        - Documentation
+        - Other
+    validations:
+      required: true

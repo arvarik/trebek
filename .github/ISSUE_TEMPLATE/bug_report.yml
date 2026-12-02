@@ -1,0 +1,78 @@
+name: Bug report
+description: Something in Trebek failed or produced unexpected pipeline output
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Search existing [issues](https://github.com/arvarik/trebek/issues?q=is%3Aissue) first in case the problem is already tracked.
+
+        **Do not report a security vulnerability here.** Follow [SECURITY.md](https://github.com/arvarik/trebek/blob/main/SECURITY.md) to report it privately.
+
+        **Never paste `GEMINI_API_KEY`, `HF_TOKEN`, or private credentials** in logs or outputs.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Describe what went wrong or what error you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Configure .env (without pasting keys)
+        2. Run `trebek run --once --stage transcribe`
+        3. Observe failure in WhisperX / Gemini extraction / state machine
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Trebek version
+      description: Output of `trebek version` (e.g., `v1.2.0`) or commit SHA (`git rev-parse --short HEAD`).
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you run Trebek
+      options:
+        - Docker Compose (ghcr.io/arvarik/trebek)
+        - Hybrid CLI (`trebek run --docker`)
+        - Native install (uv / pip)
+        - Source checkout
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Pipeline stage or CLI command
+      options:
+        - Full pipeline (`trebek run`)
+        - Transcribe (`--stage transcribe` / WhisperX / PyAnnote)
+        - Extract (`--stage extract` / Gemini)
+        - Augment (`--stage augment` / Multimodal)
+        - Verify (`--stage verify` / State machine / SQLite)
+        - Operator CLI (`doctor`, `scan`, `status`, `inspect`, `stats`, `search`, `export`, `clean`)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and GPU/VRAM (or whether `--allow-cpu` / `--mock-llm` was used).
+      placeholder: Ubuntu 24.04, Python 3.12, RTX 4060 Ti 16GB
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and diagnostics
+      description: Paste relevant traceback lines or `trebek doctor --json` output (redact any tokens or private paths).
+      render: text

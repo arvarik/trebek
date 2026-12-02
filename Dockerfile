@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 # Prevent prompts during apt installation and ensure unbuffered python output
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -7,31 +7,27 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 WORKDIR /app
 
-# Install system dependencies
-# git is required for whisperx to pull from github, ffmpeg for audio extraction
+# Install system dependencies and apply Debian security updates
+# git is required for whisperx/pyannote dependencies, ffmpeg for audio extraction
 RUN apt-get update && \
+    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends ffmpeg git && \
+    apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Upgrade pip
-RUN pip install --no-cache-dir --upgrade pip
-
-# Install PyTorch with specific CUDA 12.1 support first
-# We do this before copying the rest of the application code to cache this heavy layer
-RUN pip install --no-cache-dir torch torchvision torchaudio \
-    --index-url https://download.pytorch.org/whl/cu121
-
-# Install GPU transcription and speaker diarization dependencies
-RUN pip install --no-cache-dir whisperx pyannote.audio
+# Upgrade pip and install GPU transcription and speaker diarization dependencies
+# (whisperx >=3.8 pulls PyTorch ~=2.8 with CUDA 12.8 runtime wheels on Linux x86_64)
+RUN pip install --no-cache-dir --root-user-action=ignore --upgrade pip && \
+    pip install --no-cache-dir --root-user-action=ignore whisperx pyannote.audio
 
 # Install runtime dependencies from pyproject.toml without the package itself.
 # This layer is cached as long as dependency versions don't change.
 COPY pyproject.toml README.md ./
-RUN pip install --no-cache-dir pydantic pydantic-settings structlog google-genai rich
+RUN pip install --no-cache-dir --root-user-action=ignore pydantic pydantic-settings structlog google-genai rich
 
 # Now copy the application source and install the package
 COPY trebek/ ./trebek/
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir --root-user-action=ignore .
 
 # We run as root by default to avoid permission issues when mounting host volumes
 # like input_videos and trebek.db. Users mapping to network drives should ensure
