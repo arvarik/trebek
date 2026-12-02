@@ -80,12 +80,12 @@ The scaffolding was laid across 6 different files but the actual embedding gener
 ```python
 # The google-genai SDK already in use supports embeddings:
 response = client.models.embed_content(
-    model='text-embedding-004',
-    contents='Category: Songwriters. Clue: This French city...',
+    model="text-embedding-004",
+    contents="Category: Songwriters. Clue: This French city...",
     config=types.EmbedContentConfig(
-        task_type='SEMANTIC_SIMILARITY',
-        output_dimensionality=256  # Reduced for storage efficiency
-    )
+        task_type="SEMANTIC_SIMILARITY",
+        output_dimensionality=256,  # Reduced for storage efficiency
+    ),
 )
 embedding = response.embeddings[0].values  # List[float], 256 dims
 ```
@@ -167,11 +167,13 @@ Map `clue_embedding`, `response_embedding`, and `semantic_lateral_distance` in t
 ```python
 import struct
 
+
 def pack_embedding(vec: list[float]) -> bytes:
-    return struct.pack(f'{len(vec)}f', *vec)
+    return struct.pack(f"{len(vec)}f", *vec)
+
 
 def unpack_embedding(blob: bytes, dim: int) -> list[float]:
-    return list(struct.unpack(f'{dim}f', blob))
+    return list(struct.unpack(f"{dim}f", blob))
 ```
 
 ### 7. Add `--stage vectorize` CLI support

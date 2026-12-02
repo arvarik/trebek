@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup & usage guide
+    url: https://github.com/arvarik/trebek/blob/main/SETUP.md
+    about: Installation, Docker GPU delegation, environment variables, and CLI troubleshooting
+  - name: Report a security vulnerability
+    url: https://github.com/arvarik/trebek/security/advisories/new
+    about: Report security issues privately instead of opening a public issue
